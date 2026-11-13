@@ -1,69 +1,255 @@
-import Image from "next/image";
+"use client";
+
+import React, { useState, useEffect } from "react";
+import { dashboardData, retentionAudit } from "@/lib/data";
+import { BatterData, BowlerData } from "@/types/data";
+import { slugify } from "@/lib/slugify";
+
+// Navigation & Global instruments
+import { Navigation, Mode } from "@/components/Navigation";
+import { PulseSpine } from "@/components/PulseSpine";
+import { JudgingMap } from "@/components/JudgingMap";
+import { JudgeMode } from "@/components/JudgeMode";
+import { PressureOverlay } from "@/components/PressureOverlay";
+import { PlayerDossier } from "@/components/PlayerDossier";
+
+// Chapters 0 to 11
+import { Chapter00_Pulse } from "@/components/chapters/Chapter00_Pulse";
+import { Chapter01_WhatIsPressure } from "@/components/chapters/Chapter01_WhatIsPressure";
+import { Chapter02_DoesItMatter } from "@/components/chapters/Chapter02_DoesItMatter";
+import { Chapter03_PressureGround } from "@/components/chapters/Chapter03_PressureGround";
+import { Chapter04_SignalVsNoise } from "@/components/chapters/Chapter04_SignalVsNoise";
+import { Chapter05_NerveLineup } from "@/components/chapters/Chapter05_NerveLineup";
+import { Chapter06_RetentionAudit } from "@/components/chapters/Chapter06_RetentionAudit";
+import { Chapter07_BidBoard } from "@/components/chapters/Chapter07_BidBoard";
+import { Chapter08_Robustness } from "@/components/chapters/Chapter08_Robustness";
+import { Chapter09_EstablishedBenchmark } from "@/components/chapters/Chapter09_EstablishedBenchmark";
+import { Chapter10_Method } from "@/components/chapters/Chapter10_Method";
+import { Chapter11_Limits } from "@/components/chapters/Chapter11_Limits";
 
 export default function Home() {
+  const [mode, setMode] = useState<Mode>("emerging");
+  const [selectedPlayer, setSelectedPlayer] = useState<(BatterData | BowlerData) | null>(null);
+  const [selectedRole, setSelectedRole] = useState<"batter" | "bowler">("batter");
+
+  // Overlays
+  const [isJudgingMapOpen, setIsJudgingMapOpen] = useState(false);
+  const [isJudgeModeActive, setIsJudgeModeActive] = useState(false);
+  const [isPressureOverlayActive, setIsPressureOverlayActive] = useState(false);
+
+  // Active top-10 lists based on mode
+  const currentBatters =
+    mode === "emerging"
+      ? dashboardData.emerging.batters
+      : dashboardData.benchmark_unrestricted.batters;
+
+  const currentBowlers =
+    mode === "emerging"
+      ? dashboardData.emerging.bowlers
+      : dashboardData.benchmark_unrestricted.bowlers;
+
+  // Deep linking: read #player=<slug> on mount and hashchange
+  useEffect(() => {
+    const checkHash = () => {
+      const hash = window.location.hash;
+      if (hash.startsWith("#player=")) {
+        const slug = hash.replace("#player=", "").trim().toLowerCase();
+        const allPlayers = [
+          ...dashboardData.emerging.batters,
+          ...dashboardData.emerging.bowlers,
+          ...dashboardData.benchmark_unrestricted.batters,
+          ...dashboardData.benchmark_unrestricted.bowlers,
+        ];
+        const match = allPlayers.find((p) => slugify(p.name) === slug);
+        if (match) {
+          const isBatter =
+            dashboardData.emerging.batters.some((b) => b.name === match.name) ||
+            dashboardData.benchmark_unrestricted.batters.some((b) => b.name === match.name);
+          setSelectedPlayer(match);
+          setSelectedRole(isBatter ? "batter" : "bowler");
+        }
+      }
+    };
+
+    checkHash();
+    window.addEventListener("hashchange", checkHash);
+    return () => window.removeEventListener("hashchange", checkHash);
+  }, []);
+
+  // Global hotkey: 'P' to toggle Pressure Overlay
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLTextAreaElement ||
+        e.target instanceof HTMLSelectElement
+      ) {
+        return;
+      }
+      if (e.key === "p" || e.key === "P") {
+        setIsPressureOverlayActive((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  const handleSelectPlayer = (player: BatterData | BowlerData, role: "batter" | "bowler") => {
+    setSelectedPlayer(player);
+    setSelectedRole(role);
+    window.history.pushState(null, "", `#player=${slugify(player.name)}`);
+  };
+
+  const handleCloseDossier = () => {
+    setSelectedPlayer(null);
+    if (window.location.hash.startsWith("#player=")) {
+      window.history.pushState(null, "", window.location.pathname);
+    }
+  };
+
+  // Dossier keyboard navigation: left / right through current list
+  const currentList = selectedRole === "batter" ? currentBatters : currentBowlers;
+  const currentIdx = selectedPlayer
+    ? currentList.findIndex((p) => p.name === selectedPlayer.name)
+    : -1;
+
+  const handlePrevPlayer = () => {
+    if (currentIdx > 0) {
+      handleSelectPlayer(currentList[currentIdx - 1], selectedRole);
+    }
+  };
+
+  const handleNextPlayer = () => {
+    if (currentIdx >= 0 && currentIdx < currentList.length - 1) {
+      handleSelectPlayer(currentList[currentIdx + 1], selectedRole);
+    }
+  };
+
+  const handleJumpToChapter = (chapterId: string) => {
+    const el = document.getElementById(chapterId);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+      window.history.replaceState(null, "", `#${chapterId}`);
+    }
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="relative min-h-screen bg-[#F8FAFD] text-slate-800 selection:bg-[#EA1B86] selection:text-white">
+      {/* Subtle Luxury Ambient Background Blooms */}
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div className="absolute -top-40 -left-40 w-[600px] h-[600px] rounded-full bg-blue-100/40 blur-[140px]" />
+        <div className="absolute top-1/4 -right-40 w-[550px] h-[550px] rounded-full bg-pink-100/35 blur-[150px]" />
+        <div className="absolute top-2/3 -left-40 w-[650px] h-[650px] rounded-full bg-blue-50/50 blur-[160px]" />
+        <div className="absolute bottom-10 right-10 w-[500px] h-[500px] rounded-full bg-pink-50/40 blur-[130px]" />
+      </div>
+
+      {/* Persistent Navigation */}
+      <Navigation
+        mode={mode}
+        onModeChange={(m) => setMode(m)}
+        onOpenJudgingMap={() => setIsJudgingMapOpen(true)}
+        onStartJudgeMode={() => setIsJudgeModeActive(true)}
+        isJudgeModeActive={isJudgeModeActive}
+        onTogglePressureOverlay={() => setIsPressureOverlayActive((p) => !p)}
+        isPressureOverlayActive={isPressureOverlayActive}
+      />
+
+      {/* Visual Heartbeat Pulse Spine (Tracking Real Chase) */}
+      <PulseSpine balls={dashboardData.example_chase?.balls || []} />
+
+      {/* Main Chapter Stream */}
+      <main className="relative z-10 w-full">
+        {/* Chapter 0: Hero Pulse */}
+        <Chapter00_Pulse data={dashboardData} />
+
+        {/* Chapter 1: What is Pressure? */}
+        <Chapter01_WhatIsPressure data={dashboardData} />
+
+        {/* Chapter 2: Does it Matter? (The Proof) */}
+        <Chapter02_DoesItMatter data={dashboardData} />
+
+        {/* Chapter 3: The Pressure Ground */}
+        <Chapter03_PressureGround data={dashboardData} />
+
+        {/* Chapter 4: Signal vs Noise */}
+        <Chapter04_SignalVsNoise data={dashboardData} />
+
+        {/* Chapter 5: The Nerve Lineup (Top 10 Lists) */}
+        <Chapter05_NerveLineup
+          batters={currentBatters}
+          bowlers={currentBowlers}
+          onSelectPlayer={handleSelectPlayer}
+          isBenchmarkMode={mode === "benchmark"}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+        {/* Chapter 6: IPL 2027 Retention & Availability Audit (Hidden in Benchmark mode) */}
+        {mode === "emerging" && (
+          <Chapter06_RetentionAudit
+            audit={retentionAudit}
+            battersFullPool={dashboardData.emerging.batters_full_pool}
+            bowlersFullPool={dashboardData.emerging.bowlers_full_pool}
+          />
+        )}
+
+        {/* Chapter 7: The Bid Board (Matrix & Scouting Prototypes) */}
+        <Chapter07_BidBoard
+          batters={currentBatters}
+          bowlers={currentBowlers}
+          onSelectPlayer={handleSelectPlayer}
+        />
+
+        {/* Chapter 8: Robustness Constellation (15 Specifications) */}
+        <Chapter08_Robustness data={dashboardData} />
+
+        {/* Chapter 9: Emerging vs Established (The Eligibility Funnel) */}
+        <Chapter09_EstablishedBenchmark
+          data={dashboardData}
+          onSwitchToBenchmark={() => {
+            setMode("benchmark");
+            const el = document.getElementById("chapter-5");
+            if (el) el.scrollIntoView({ behavior: "smooth" });
+          }}
+          isBenchmarkMode={mode === "benchmark"}
+        />
+
+        {/* Chapter 10: Method Pipeline (8 Stages) */}
+        <Chapter10_Method data={dashboardData} />
+
+        {/* Chapter 11: Limits, Trust & Reproducibility */}
+        <Chapter11_Limits data={dashboardData} />
       </main>
+
+      {/* Slide-over Judging Map Modal */}
+      <JudgingMap
+        isOpen={isJudgingMapOpen}
+        onClose={() => setIsJudgingMapOpen(false)}
+        onJumpToChapter={(id) => {
+          setIsJudgingMapOpen(false);
+          handleJumpToChapter(id);
+        }}
+      />
+
+      {/* Guided Judge Mode 60-Second Auto-Tour */}
+      <JudgeMode
+        isActive={isJudgeModeActive}
+        onClose={() => setIsJudgeModeActive(false)}
+      />
+
+      {/* Pressure Index Cutoff Reference Overlay */}
+      <PressureOverlay
+        isOpen={isPressureOverlayActive}
+        onClose={() => setIsPressureOverlayActive(false)}
+        cutoffs={dashboardData.pressure.cutoffs}
+      />
+
+      {/* Full-Height Player Dossier Drawer */}
+      <PlayerDossier
+        player={selectedPlayer}
+        role={selectedRole}
+        onClose={handleCloseDossier}
+        onPrev={handlePrevPlayer}
+        onNext={handleNextPlayer}
+      />
     </div>
   );
 }

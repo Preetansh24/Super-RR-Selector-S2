@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://who-holds-their-nerve.vercel.app/sitemap.xml
+

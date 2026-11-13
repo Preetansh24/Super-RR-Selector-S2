@@ -1,26 +1,152 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Rajasthan Royals Official Identity Tokens */
+  --rr-pink: #EA1B86;              /* Primary Royal Pink / Magenta */
+  --rr-pink-deep: #D01473;         /* Darker tone for hover / emphasis */
+  --rr-pink-light: #FDF2F8;        /* Soft tinted background */
+  --rr-pink-glow: rgba(234, 27, 134, 0.25);
+  
+  --rr-blue: #0A1B3F;              /* Deep Royal Navy */
+  --rr-blue-royal: #1E40AF;        /* Classic Royal Blue */
+  --rr-blue-vibrant: #2563EB;      /* Vibrant Accent Blue */
+  --rr-blue-light: #EFF6FF;        /* Soft tinted blue background */
+  --rr-blue-glow: rgba(30, 64, 175, 0.2);
+
+  --rr-cyan: #00B4D8;              /* Bowler Calm Teal/Cyan */
+  --rr-gold: #D97706;              /* Amber / Gold for Evidence & Uncertainty */
+  --rr-gold-light: #FEF3C7;
+
+  --bg-page: #F8FAFD;
+  --bg-card: #FFFFFF;
+  --bg-card-subtle: #F1F5F9;
+  
+  --text-headline: #0F172A;
+  --text-body: #334155;
+  --text-muted: #64748B;
+  
+  --font-serif: "Fraunces", "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", SFMono-Regular, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-page);
+  color: var(--text-headline);
+  font-family: var(--font-sans);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-body);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Typography Utilities */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom Luxury Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #EA1B86;
+}
+
+/* Luxury Card Elevation */
+.card-luxury {
+  background: #FFFFFF;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 10px 30px -10px rgba(10, 27, 63, 0.07), 0 4px 6px -2px rgba(234, 27, 134, 0.03);
+  border-radius: 1.5rem;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card-luxury:hover {
+  box-shadow: 0 20px 40px -15px rgba(10, 27, 63, 0.12), 0 6px 12px -3px rgba(234, 27, 134, 0.06);
+  border-color: rgba(203, 213, 225, 1);
+}
+
+/* Subtle Glass Pill */
+.glass-pill {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+/* Gradients */
+.gradient-rr-text {
+  background: linear-gradient(135deg, #0A1B3F 0%, #EA1B86 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-rr-badge {
+  background: linear-gradient(135deg, #EA1B86 0%, #D01473 100%);
+  color: #FFFFFF;
+}
+
+.gradient-blue-badge {
+  background: linear-gradient(135deg, #0A1B3F 0%, #1E40AF 100%);
+  color: #FFFFFF;
+}
+
+/* Accessibility: reduce motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Fog of evidence classes */
+.fog-tier-a {
+  filter: drop-shadow(0 0 10px rgba(234, 27, 134, 0.25));
+}
+.fog-tier-b {
+  filter: drop-shadow(0 0 6px rgba(217, 119, 6, 0.2));
+}
+.fog-tier-c {
+  opacity: 0.85;
+}
+
+/* Print styles */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
 }

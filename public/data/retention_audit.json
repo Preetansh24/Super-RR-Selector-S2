@@ -1,0 +1,200 @@
+{
+ "as_of": "2026-11-13",
+ "calendar": {
+  "verified_by_web_search": true,
+  "items": [
+   {
+    "date": "2026-11-02",
+    "event": "Player registration opens; BCCI announces retention deadline extension"
+   },
+   {
+    "date": "2026-11-15",
+    "event": "Original retention deadline (superseded)"
+   },
+   {
+    "date": "2026-11-17",
+    "event": "Revised deadline for franchises to submit retention and release lists"
+   },
+   {
+    "date": "2026-11-23",
+    "event": "Player registration window closes"
+   },
+   {
+    "date": "2026-12-01",
+    "event": "Franchise shortlist submission deadline"
+   },
+   {
+    "date": "2026-12-03",
+    "event": "Official auction register and player sets released (per one report)"
+   },
+   {
+    "date": "2026-12-16",
+    "event": "IPL 2027 mini-auction, Goa (one-day; last mini-auction before 2028 mega-auction)"
+   }
+  ],
+  "note": "Dates come from press reports citing BCCI communications (WION, Outlook India, Khel Now, Sports Digest). Re-check against official IPL/BCCI releases before publishing. Dec 3 and Dec 1 items come from a single outlet each."
+ },
+ "status_legend": {
+  "verified_in_data": "Checked against the supplied CSV files",
+  "reported_external": "From outside reporting supplied by the user; NOT verified in the CSV files",
+  "analyst_estimate": "Judgement about likelihood; not a fact"
+ },
+ "players": [
+  {
+   "name": "Sakib Hussain",
+   "lists": [
+    {
+     "side": "bowler",
+     "rank": 1
+    }
+   ],
+   "franchise_2026": "Sunrisers Hyderabad",
+   "retention_risk": "High",
+   "risk_basis": "analyst_estimate",
+   "verified_in_data": [
+    "11 IPL matches, all in 2026 for SRH",
+    "15 wickets in IPL 2026 (bowler-credited)"
+   ],
+   "reported_external": [
+    "Base contract of 30 lakh rupees",
+    "SRH heavily favoured to retain him"
+   ],
+   "implication": "Use as the empirical benchmark for pace under pressure. If SRH retains him, Royals pivot to the next available bowlers on the list (see plan_b)."
+  },
+  {
+   "name": "Vipraj Nigam",
+   "lists": [
+    {
+     "side": "batter",
+     "rank": 1
+    },
+    {
+     "side": "bowler",
+     "rank": 4
+    }
+   ],
+   "franchise_2026": "Delhi Capitals",
+   "retention_risk": "High",
+   "risk_basis": "analyst_estimate",
+   "verified_in_data": [
+    "Delhi Capitals squad member in 2025 and 2026 (14 matches in 2025, 5 in 2026; 19 IPL matches total)",
+    "Named in an India T20I-format squad listing in the files but no T20I appearance recorded"
+   ],
+   "reported_external": [
+    "Retained by Delhi Capitals ahead of 2026 (IPL retention announcement)",
+    "Played for India A in October 2026",
+    "Delhi traded Kuldeep Yadav (trade reported; destination LSG is from the supplied text and not independently confirmed)"
+   ],
+   "implication": "Marquee target only if Delhi releases him. Appears in both lists, so a loss removes one player from each list."
+  },
+  {
+   "name": "Akash Madhwal",
+   "lists": [
+    {
+     "side": "bowler",
+     "rank": 6
+    }
+   ],
+   "franchise_2026": "Chennai Super Kings (squad)",
+   "retention_risk": "Moderate to High",
+   "risk_basis": "analyst_estimate",
+   "verified_in_data": [
+    "On the CSK 2026 squad list",
+    "No IPL match played in 2026 in the playing-XI data (bench)",
+    "IPL appearances: 2023 MI (8), 2024 MI (5), 2025 Rajasthan Royals (4); 17 matches total"
+   ],
+   "reported_external": [
+    "Joined CSK as an injury replacement in 2026",
+    "Social-media reports that CSK plans to retain him (low-quality sources: Facebook and Instagram posts)"
+   ],
+   "implication": "Primary backup pace option if CSK lets him go. Previous Royals season is verified in the data."
+  },
+  {
+   "name": "Mukul Choudhary",
+   "lists": [
+    {
+     "side": "batter",
+     "rank": 5
+    }
+   ],
+   "franchise_2026": "Lucknow Super Giants",
+   "retention_risk": "Moderate",
+   "risk_basis": "analyst_estimate",
+   "verified_in_data": [
+    "10 IPL matches, all in 2026 for LSG; faced 120 balls, 170 runs"
+   ],
+   "contradicted_by_data": [
+    "The supplied text says he played seven games; the playing-XI data show 10 matches"
+   ],
+   "reported_external": [
+    "Bought by LSG for 2.60 crore rupees before 2026",
+    "LSG may reshuffle its middle order after acquiring Kuldeep Yadav"
+   ],
+   "implication": "Realistic release candidate that fits a lower-order finishing gap. Fix the seven-games statement before publishing."
+  },
+  {
+   "name": "Gurjapneet Singh",
+   "lists": [
+    {
+     "side": "bowler",
+     "rank": 8
+    }
+   ],
+   "franchise_2026": "Chennai Super Kings",
+   "retention_risk": "Moderate availability",
+   "risk_basis": "analyst_estimate",
+   "verified_in_data": [
+    "8 IPL matches, all in 2026 for CSK; 4 IPL wickets"
+   ],
+   "reported_external": [
+    "Retained by CSK for 2026",
+    "Crowded CSK pace group (Anshul Kamboj, Mukesh Choudhary, Akash Madhwal)",
+    "Left-arm pace profile"
+   ],
+   "implication": "Becomes a high-value target if CSK trims seam depth. Confirm bowling arm from an official source; the data file does not label arm."
+  },
+  {
+   "name": "Hrithik Shokeen",
+   "lists": [
+    {
+     "side": "batter",
+     "rank": 10
+    }
+   ],
+   "franchise_2026": null,
+   "retention_risk": "Not applicable (no 2026 squad)",
+   "risk_basis": "verified_in_data",
+   "verified_in_data": [
+    "Last IPL squad: Mumbai Indians 2023; 13 IPL matches (2022 and 2023)",
+    "Not on any 2026 IPL squad list in the files"
+   ],
+   "correction": "The supplied text calls this a confirmed auction pool and a guaranteed target. The data only show he was not on a 2026 squad; whether he registers (window closes 23 Nov) and is shortlisted is unknown until the official pool is released. Say 'not on a 2026 squad; availability to be confirmed'. Also, his score is at or below zero, so he fills rank 10 only to complete the list.",
+   "implication": "Low-cost option if he registers; weak pressure evidence."
+  },
+  {
+   "name": "Simarjeet Singh",
+   "lists": [
+    {
+     "side": "bowler",
+     "rank": 9
+    }
+   ],
+   "franchise_2026": null,
+   "retention_risk": "Not applicable (no 2026 squad)",
+   "risk_basis": "verified_in_data",
+   "verified_in_data": [
+    "Last IPL squad: Sunrisers Hyderabad 2025; 14 IPL matches (CSK 2022 and 2024, SRH 2025)",
+    "Not on any 2026 IPL squad list in the files"
+   ],
+   "correction": "Same as Hrithik Shokeen: not on a 2026 squad, but auction registration and shortlisting are unconfirmed; 'guaranteed' and 'low-cost' are unsupported. Evidence tier C and only moderate robustness.",
+   "implication": "Cheap depth option if he registers."
+  }
+ ],
+ "plan_b_logic": "For each retention-risk player, list the next three players on the same list (emerging.batters_full_pool or bowlers_full_pool order) whose status is Debutant or Released first, then Bench. Display as an ordered ladder with each fallback's score, tier and status.",
+ "not_covered": [
+  "Retention and release lists (not published as of the as_of date)",
+  "Ages, nationalities, caps before 2022",
+  "Salary and purse data",
+  "Overseas-slot status"
+ ]
+}
