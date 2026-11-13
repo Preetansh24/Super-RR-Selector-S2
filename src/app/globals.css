@@ -30,6 +30,124 @@
   --font-mono: "JetBrains Mono", "IBM Plex Mono", SFMono-Regular, monospace;
 }
 
+/* ============================================================
+   KEYFRAME ANIMATIONS
+   ============================================================ */
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(234, 27, 134, 0.3), 0 0 40px rgba(234, 27, 134, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(234, 27, 134, 0.6), 0 0 60px rgba(234, 27, 134, 0.2);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes count-up {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================================
+   ANIMATION UTILITY CLASSES
+   ============================================================ */
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.6) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.5s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite alternate;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease both;
+}
+
+.animate-draw-line {
+  stroke-dasharray: 1000;
+  animation: draw-line 2.4s cubic-bezier(0.37, 0, 0.63, 1) both;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+
 html {
   scroll-behavior: smooth;
   background-color: var(--bg-page);
@@ -44,7 +162,16 @@ body {
   min-height: 100vh;
 }
 
-/* Typography Utilities */
+/* Selection highlight */
+::selection {
+  background: #EA1B86;
+  color: white;
+}
+
+/* ============================================================
+   TYPOGRAPHY UTILITIES
+   ============================================================ */
+
 .font-serif {
   font-family: var(--font-serif);
 }
@@ -62,7 +189,10 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom Luxury Scrollbar */
+/* ============================================================
+   CUSTOM LUXURY SCROLLBAR
+   ============================================================ */
+
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -71,39 +201,132 @@ body {
   background: #F1F5F9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: linear-gradient(180deg, #EA1B86 0%, #D01473 100%);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #EA1B86;
+  background: linear-gradient(180deg, #D01473 0%, #0A1B3F 100%);
 }
 
-/* Luxury Card Elevation */
+/* ============================================================
+   LUXURY CARD ELEVATION
+   ============================================================ */
+
 .card-luxury {
   background: #FFFFFF;
   border: 1px solid rgba(226, 232, 240, 0.9);
   box-shadow: 0 10px 30px -10px rgba(10, 27, 63, 0.07), 0 4px 6px -2px rgba(234, 27, 134, 0.03);
   border-radius: 1.5rem;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
 }
+
+.card-luxury::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.card-luxury:hover::before {
+  opacity: 1;
+}
+
 .card-luxury:hover {
-  box-shadow: 0 20px 40px -15px rgba(10, 27, 63, 0.12), 0 6px 12px -3px rgba(234, 27, 134, 0.06);
+  box-shadow: 0 25px 50px -12px rgba(10, 27, 63, 0.15), 0 10px 20px -5px rgba(234, 27, 134, 0.08);
   border-color: rgba(203, 213, 225, 1);
+  transform: translateY(-2px);
 }
 
-/* Subtle Glass Pill */
-.glass-pill {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
+/* ============================================================
+   PREMIUM CARD — gradient border
+   ============================================================ */
+
+.card-premium {
+  position: relative;
+  border-radius: 1.5rem;
+  background: #FFFFFF;
 }
 
-/* Gradients */
+.card-premium::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 1.5rem;
+  padding: 1px;
+  background: linear-gradient(135deg, #EA1B86 0%, #0A1B3F 50%, #EA1B86 100%);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ============================================================
+   GRADIENT BORDER UTILITY
+   ============================================================ */
+
+.gradient-border {
+  position: relative;
+  border-radius: 1rem;
+  background: #FFFFFF;
+}
+
+.gradient-border::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #EA1B86, #0A1B3F);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ============================================================
+   GLOW UTILITIES
+   ============================================================ */
+
+.glow-pink {
+  box-shadow: 0 0 20px rgba(234, 27, 134, 0.3), 0 0 40px rgba(234, 27, 134, 0.1);
+}
+
+.glow-blue {
+  box-shadow: 0 0 20px rgba(10, 27, 63, 0.2), 0 0 40px rgba(30, 64, 175, 0.1);
+}
+
+/* ============================================================
+   GRADIENTS
+   ============================================================ */
+
 .gradient-rr-text {
   background: linear-gradient(135deg, #0A1B3F 0%, #EA1B86 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Alias: same as gradient-rr-text */
+.text-gradient-rr {
+  background: linear-gradient(135deg, #0A1B3F 0%, #EA1B86 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .gradient-rr-badge {
@@ -116,17 +339,121 @@ body {
   color: #FFFFFF;
 }
 
-/* Accessibility: reduce motion support */
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+/* ============================================================
+   SECTION DIVIDER
+   ============================================================ */
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #EA1B86 35%,
+    #0A1B3F 65%,
+    transparent 100%
+  );
+  border: none;
+  margin: 0;
 }
 
-/* Fog of evidence classes */
+/* ============================================================
+   CHAPTER PILL
+   ============================================================ */
+
+.chapter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(249, 168, 212, 0.6);
+  background: linear-gradient(
+    90deg,
+    rgba(234, 27, 134, 0.05) 0%,
+    transparent 100%
+  );
+  color: #db2777;
+  position: relative;
+}
+
+.chapter-pill::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #EA1B86;
+  box-shadow: 0 0 6px rgba(234, 27, 134, 0.6), 0 0 12px rgba(234, 27, 134, 0.3);
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   STAT CARD — premium stat display
+   ============================================================ */
+
+.stat-card {
+  background: #FFFFFF;
+  border-radius: 1rem;
+  box-shadow:
+    0 4px 24px -4px rgba(10, 27, 63, 0.08),
+    0 1px 4px -1px rgba(234, 27, 134, 0.04);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #EA1B86 0%, #D01473 100%);
+  border-radius: 1rem 1rem 0 0;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 12px 32px -6px rgba(10, 27, 63, 0.14),
+    0 4px 12px -3px rgba(234, 27, 134, 0.08);
+}
+
+/* ============================================================
+   RIBBON TRACK — shared axis track
+   ============================================================ */
+
+.ribbon-track {
+  background: linear-gradient(
+    90deg,
+    #f1f5f9 0%,
+    #ffffff 50%,
+    #f1f5f9 100%
+  );
+  height: 1.25rem;
+  border-radius: 9999px;
+}
+
+/* ============================================================
+   SUBTLE GLASS PILL
+   ============================================================ */
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+/* ============================================================
+   FOG OF EVIDENCE
+   ============================================================ */
+
 .fog-tier-a {
   filter: drop-shadow(0 0 10px rgba(234, 27, 134, 0.25));
 }
@@ -137,7 +464,10 @@ body {
   opacity: 0.85;
 }
 
-/* Print styles */
+/* ============================================================
+   PRINT STYLES
+   ============================================================ */
+
 @media print {
   body {
     background: #FFFFFF !important;
@@ -148,5 +478,18 @@ body {
   }
   .print-only {
     display: block !important;
+  }
+}
+
+/* ============================================================
+   ACCESSIBILITY: REDUCE MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

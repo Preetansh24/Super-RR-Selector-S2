@@ -40,6 +40,7 @@ export const Navigation: React.FC<NavigationProps> = ({
 }) => {
   const [activeChapter, setActiveChapter] = useState("chapter-0");
   const [copied, setCopied] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   // Track active chapter during scroll
   useEffect(() => {
@@ -62,6 +63,21 @@ export const Navigation: React.FC<NavigationProps> = ({
     return () => observer.disconnect();
   }, [mode]);
 
+  // Track scroll progress for the progress bar
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.body.scrollHeight - window.innerHeight;
+      if (docHeight > 0) {
+        setScrollProgress(Math.min(scrollTop / docHeight, 1));
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll(); // initial call
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   const scrollToChapter = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
@@ -80,6 +96,16 @@ export const Navigation: React.FC<NavigationProps> = ({
 
   return (
     <header className="fixed top-0 left-0 right-0 z-40 bg-white/85 backdrop-blur-xl border-b border-slate-200/80 px-3 sm:px-6 py-2.5 transition-all shadow-[0_4px_20px_-4px_rgba(10,27,63,0.06)]">
+      {/* Scroll Progress Bar */}
+      <div
+        className="absolute bottom-0 left-0 h-[2px] transition-all duration-100"
+        style={{
+          width: `${scrollProgress * 100}%`,
+          background: "linear-gradient(90deg, #EA1B86, #0A1B3F)",
+        }}
+        aria-hidden="true"
+      />
+
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
         {/* Wordmark with Official RR Crest */}
         <div className="flex items-center gap-3">
@@ -87,10 +113,18 @@ export const Navigation: React.FC<NavigationProps> = ({
             onClick={() => scrollToChapter("chapter-0")}
             className="flex items-center gap-2.5 text-left group cursor-pointer focus:outline-none"
           >
-            {/* RR Shield Monogram */}
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#0A1B3F] to-[#1E40AF] p-0.5 shadow-sm flex items-center justify-center">
-              <div className="w-full h-full rounded-[6px] bg-[#0A1B3F] flex items-center justify-center font-serif font-black text-xs text-[#EA1B86] tracking-tighter">
-                RR
+            {/* RR Shield Monogram with animated glow ring */}
+            <div className="relative flex items-center justify-center">
+              {/* Glow ring (animate-pulse) */}
+              <span
+                className="absolute w-11 h-11 rounded-xl bg-[#EA1B86] animate-pulse"
+                style={{ opacity: 0.15 }}
+                aria-hidden="true"
+              />
+              <div className="relative w-8 h-8 rounded-lg bg-gradient-to-br from-[#0A1B3F] to-[#1E40AF] p-0.5 shadow-sm flex items-center justify-center">
+                <div className="w-full h-full rounded-[6px] bg-[#0A1B3F] flex items-center justify-center font-serif font-black text-xs text-[#EA1B86] tracking-tighter">
+                  RR
+                </div>
               </div>
             </div>
 
@@ -120,10 +154,10 @@ export const Navigation: React.FC<NavigationProps> = ({
                 aria-label={c.label}
               >
                 <span
-                  className={`block w-2 h-2 rounded-full transition-all duration-300 ${
+                  className={`block rounded-full transition-all duration-300 ${
                     isActive
-                      ? "bg-[#EA1B86] scale-150 shadow-[0_0_8px_rgba(234,27,134,0.6)]"
-                      : "bg-slate-300 hover:bg-slate-500"
+                      ? "w-2.5 h-2.5 bg-[#EA1B86] scale-[1.6] shadow-[0_0_10px_rgba(234,27,134,0.7),0_0_20px_rgba(234,27,134,0.3)]"
+                      : "w-2.5 h-2.5 bg-slate-300 hover:bg-slate-500"
                   }`}
                 />
                 {/* Tooltip */}
@@ -147,7 +181,7 @@ export const Navigation: React.FC<NavigationProps> = ({
               onClick={() => onModeChange("emerging")}
               className={`px-3 py-1 rounded-lg transition-all cursor-pointer font-semibold ${
                 mode === "emerging"
-                  ? "bg-[#EA1B86] text-white shadow-sm"
+                  ? "bg-[#EA1B86] text-white shadow-[0_0_12px_rgba(234,27,134,0.4)]"
                   : "text-slate-600 hover:text-slate-900"
               }`}
               role="radio"

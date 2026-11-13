@@ -29,14 +29,18 @@ export const Chapter02_DoesItMatter: React.FC<Chapter02Props> = ({ data }) => {
   return (
     <section
       id="chapter-2"
-      className="py-24 px-4 sm:px-8 max-w-7xl mx-auto border-t border-slate-200"
+      className="py-24 px-4 sm:px-8 max-w-7xl mx-auto"
       aria-label="Chapter 2: Does it Matter? The Proof"
     >
+      {/* Gradient divider */}
+      <div className="h-px w-full mb-16 bg-gradient-to-r from-transparent via-pink-200 to-transparent" />
+
       <div className="mb-10">
-        <span className="text-xs font-mono font-bold tracking-widest text-[#EA1B86] uppercase">
+        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-pink-50 to-white border border-pink-200 text-xs font-mono font-bold tracking-widest text-[#EA1B86] uppercase shadow-sm">
+          <span className="w-2 h-2 rounded-full bg-[#EA1B86] shadow-[0_0_6px_rgba(234,27,134,0.6)]" />
           Chapter 02
         </span>
-        <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#0A1B3F] mt-1">
+        <h2 className="font-serif text-4xl sm:text-5xl font-bold text-[#0A1B3F] mt-3">
           Does it Matter? The Empirical Proof
         </h2>
         <p className="text-base sm:text-lg font-sans text-slate-600 mt-2 max-w-3xl leading-relaxed">
@@ -49,7 +53,12 @@ export const Chapter02_DoesItMatter: React.FC<Chapter02Props> = ({ data }) => {
       {/* Sweeping Arcs: Chasing Win Rate by Pressure Category */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
         {/* Low Pressure Band */}
-        <div className="p-6 rounded-3xl bg-white border border-teal-200/90 shadow-sm flex flex-col justify-between">
+        <div
+          className="relative overflow-hidden p-6 rounded-3xl bg-white border border-teal-200/90 shadow-sm flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-xl transition-all duration-300 animate-slide-up"
+          style={{ animationDelay: "0.0s" }}
+        >
+          {/* Gradient top strip */}
+          <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#00B4D8] to-blue-400 rounded-t-3xl" />
           <div>
             <div className="flex items-center justify-between font-mono text-xs">
               <span className="flex items-center gap-1.5 text-[#00B4D8] font-bold uppercase">
@@ -89,7 +98,12 @@ export const Chapter02_DoesItMatter: React.FC<Chapter02Props> = ({ data }) => {
         </div>
 
         {/* Moderate Pressure Band */}
-        <div className="p-6 rounded-3xl bg-white border border-amber-200/90 shadow-sm flex flex-col justify-between">
+        <div
+          className="relative overflow-hidden p-6 rounded-3xl bg-white border border-amber-200/90 shadow-sm flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-xl transition-all duration-300 animate-slide-up"
+          style={{ animationDelay: "0.1s" }}
+        >
+          {/* Gradient top strip */}
+          <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-amber-400 to-yellow-300 rounded-t-3xl" />
           <div>
             <div className="flex items-center justify-between font-mono text-xs">
               <span className="flex items-center gap-1.5 text-amber-700 font-bold uppercase">
@@ -129,7 +143,12 @@ export const Chapter02_DoesItMatter: React.FC<Chapter02Props> = ({ data }) => {
         </div>
 
         {/* High Pressure Band */}
-        <div className="p-6 rounded-3xl bg-white border border-pink-200/90 shadow-sm flex flex-col justify-between">
+        <div
+          className="relative overflow-hidden p-6 rounded-3xl bg-white border border-pink-200/90 shadow-sm flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-xl transition-all duration-300 animate-slide-up"
+          style={{ animationDelay: "0.2s" }}
+        >
+          {/* Gradient top strip */}
+          <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#EA1B86] to-blue-500 rounded-t-3xl" />
           <div>
             <div className="flex items-center justify-between font-mono text-xs">
               <span className="flex items-center gap-1.5 text-[#EA1B86] font-bold uppercase">
@@ -170,7 +189,7 @@ export const Chapter02_DoesItMatter: React.FC<Chapter02Props> = ({ data }) => {
       </div>
 
       {/* Leverage Annotation Strip */}
-      <div className="p-5 rounded-2xl bg-white border border-slate-200 mb-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs shadow-xs">
+      <div className="p-5 rounded-2xl bg-white border border-slate-200 mb-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs shadow-xs hover:-translate-y-0.5 hover:shadow-xl transition-all duration-300">
         <div className="flex items-center gap-3">
           <span className="text-xl">⚡</span>
           <div>
@@ -190,7 +209,7 @@ export const Chapter02_DoesItMatter: React.FC<Chapter02Props> = ({ data }) => {
       {/* Two Column Visuals: Skyline Histogram + Paired-Dot Chart */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left: Skyline Histogram of Pressure Index */}
-        <div className="lg:col-span-6 p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm">
+        <div className="lg:col-span-6 p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:-translate-y-0.5 hover:shadow-xl transition-all duration-300">
           <div className="flex items-center justify-between mb-2">
             <h3 className="font-serif text-xl font-bold text-[#0A1B3F]">
               Pressure Index Distribution (195,219 Valid Balls)
@@ -260,7 +279,7 @@ export const Chapter02_DoesItMatter: React.FC<Chapter02Props> = ({ data }) => {
         </div>
 
         {/* Right: Paired Dot Chart (Fairness: IPL vs T20I vs Other T20) */}
-        <div className="lg:col-span-6 p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm">
+        <div className="lg:col-span-6 p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:-translate-y-0.5 hover:shadow-xl transition-all duration-300">
           <div className="flex items-center justify-between mb-2">
             <h3 className="font-serif text-xl font-bold text-[#0A1B3F]">
               Fair Comparison: High vs Other by Competition
@@ -290,7 +309,7 @@ export const Chapter02_DoesItMatter: React.FC<Chapter02Props> = ({ data }) => {
               };
 
               return (
-                <div key={cg} className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <div key={cg} className="p-4 rounded-2xl bg-gradient-to-r from-slate-50 to-white border border-slate-200 hover:-translate-y-0.5 hover:shadow-xl transition-all duration-300">
                   <div className="flex justify-between items-center mb-2">
                     <span className="font-bold text-[#0A1B3F] text-sm">{cg} Matches</span>
                     <span className="text-slate-500 text-[11px] font-semibold">

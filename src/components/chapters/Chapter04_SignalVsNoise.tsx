@@ -12,6 +12,26 @@ export const Chapter04_SignalVsNoise: React.FC<Chapter04Props> = ({ data }) => {
   const [shrinkageWeight, setShrinkageWeight] = useState<number>(1.0); // 0 = raw, 1 = fully shrunk
   const [selectedRole, setSelectedRole] = useState<"batters" | "bowlers">("batters");
   const [hoveredDot, setHoveredDot] = useState<any | null>(null);
+  const [isShrinkAnimating, setIsShrinkAnimating] = useState<boolean>(false);
+
+  // Auto-animate shrinkage collapse back and forth
+  React.useEffect(() => {
+    if (!isShrinkAnimating) return;
+    let step = 0.04;
+    let current = shrinkageWeight;
+    const interval = setInterval(() => {
+      current += step;
+      if (current >= 1) {
+        current = 1;
+        step = -0.04;
+      } else if (current <= 0) {
+        current = 0;
+        step = 0.04;
+      }
+      setShrinkageWeight(Number(current.toFixed(2)));
+    }, 50);
+    return () => clearInterval(interval);
+  }, [isShrinkAnimating]);
 
   const fullPool =
     selectedRole === "batters"
@@ -126,24 +146,29 @@ export const Chapter04_SignalVsNoise: React.FC<Chapter04Props> = ({ data }) => {
   return (
     <section
       id="chapter-4"
-      className="py-24 px-4 sm:px-8 max-w-7xl mx-auto border-t border-slate-200"
+      className="py-24 px-4 sm:px-8 max-w-7xl mx-auto"
       aria-label="Chapter 4: Signal vs Noise (Shrinkage & Reliability)"
     >
+      {/* Premium gradient divider */}
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-pink-200 to-transparent mb-16" />
+
       <div className="mb-10">
-        <span className="text-xs font-mono font-bold tracking-widest text-[#EA1B86] uppercase">
+        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-pink-50 to-white border border-pink-200 text-xs font-mono font-bold tracking-widest text-[#EA1B86] uppercase shadow-sm">
+          <span className="w-2 h-2 rounded-full bg-[#EA1B86] shadow-[0_0_6px_rgba(234,27,134,0.6)]" />
           Chapter 04
         </span>
-        <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#0A1B3F] mt-1">
-          Pressure-Specific Skill is Faint, and We Say So.
+        <h2 className="font-serif text-4xl sm:text-6xl font-bold text-[#0A1B3F] mt-3 leading-tight">
+          Pressure-Specific Skill is{" "}
+          <em className="italic text-[#EA1B86]">Faint,</em> and We Say So.
         </h2>
-        <p className="text-base sm:text-lg font-sans text-slate-600 mt-2 max-w-3xl leading-relaxed">
+        <p className="text-base sm:text-lg font-sans text-slate-600 mt-3 max-w-3xl leading-relaxed">
           A 25-ball hero does not beat a 75-ball steady performer. Empirical-Bayes shrinkage
           pulls small samples back toward the replacement mean so pure flukes do not top the rankings.
         </p>
       </div>
 
       {/* Physics Shrinkage Simulator */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm mb-12">
+      <div className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-md hover:shadow-xl transition-all duration-300 mb-12">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
           <div>
             <h3 className="font-serif text-2xl font-bold text-[#0A1B3F]">
@@ -186,13 +211,27 @@ export const Chapter04_SignalVsNoise: React.FC<Chapter04Props> = ({ data }) => {
 
         {/* Slider & Inspector Bar */}
         <div className="py-2 space-y-3">
-          <div className="flex justify-between text-xs font-mono">
+          <div className="flex items-center justify-between text-xs font-mono">
             <span className="text-slate-500 font-semibold">
               0% Raw Observed (High Noise)
             </span>
-            <span className="text-[#EA1B86] font-black">
-              Shrinkage Applied: {Math.round(shrinkageWeight * 100)}%
-            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setIsShrinkAnimating(!isShrinkAnimating)}
+                className={`px-3 py-1 rounded-lg text-[11px] font-bold font-mono transition-all cursor-pointer shadow-xs ${
+                  isShrinkAnimating
+                    ? "bg-[#0A1B3F] text-white shadow-sm"
+                    : "bg-pink-100 text-[#EA1B86] hover:bg-pink-200"
+                }`}
+                title={isShrinkAnimating ? "Pause simulation" : "Auto-animate shrinkage collapse"}
+              >
+                {isShrinkAnimating ? "⏸ Stop Animation" : "⚡ Auto-Animate Collapse"}
+              </button>
+              <span className="text-[#EA1B86] font-black">
+                Shrinkage: {Math.round(shrinkageWeight * 100)}%
+              </span>
+            </div>
             <span className="text-[#00B4D8] font-bold">
               100% Shrunk (True Signal)
             </span>
@@ -203,7 +242,10 @@ export const Chapter04_SignalVsNoise: React.FC<Chapter04Props> = ({ data }) => {
             max="1"
             step="0.05"
             value={shrinkageWeight}
-            onChange={(e) => setShrinkageWeight(Number(e.target.value))}
+            onChange={(e) => {
+              setShrinkageWeight(Number(e.target.value));
+              if (isShrinkAnimating) setIsShrinkAnimating(false);
+            }}
             className="w-full accent-[#EA1B86] cursor-pointer"
             aria-label="Empirical Bayes shrinkage trust slider"
           />

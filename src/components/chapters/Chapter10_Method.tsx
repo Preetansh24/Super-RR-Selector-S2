@@ -62,17 +62,21 @@ export const Chapter10_Method: React.FC<Chapter10Props> = ({ data }) => {
   return (
     <section
       id="chapter-10"
-      className="py-24 px-4 sm:px-8 max-w-7xl mx-auto border-t border-slate-200"
+      className="py-24 px-4 sm:px-8 max-w-7xl mx-auto"
       aria-label="Chapter 10: Method in One Scroll"
     >
+      {/* Premium gradient divider */}
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-pink-200 to-transparent mb-16" />
+
       <div className="mb-10">
-        <span className="text-xs font-mono font-bold tracking-widest text-[#EA1B86] uppercase">
+        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-pink-50 via-white to-pink-50/50 border border-pink-200 text-xs font-mono font-bold tracking-widest text-[#EA1B86] uppercase shadow-xs">
+          <span className="w-2 h-2 rounded-full bg-[#EA1B86] shadow-[0_0_8px_rgba(234,27,134,0.6)] animate-pulse" />
           Chapter 10
         </span>
-        <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#0A1B3F] mt-1">
-          Method in One Scroll
+        <h2 className="font-serif text-4xl sm:text-6xl font-bold text-[#0A1B3F] mt-3 leading-tight">
+          Method in <em className="italic text-[#EA1B86]">One Scroll</em>
         </h2>
-        <p className="text-base sm:text-lg font-sans text-slate-600 mt-2 max-w-3xl">
+        <p className="text-base sm:text-lg font-sans text-slate-600 mt-3 max-w-3xl leading-relaxed">
           An end-to-end transparent analytics pipeline. Every mathematical operation connects
           raw delivery rows to final auction ratings with zero invented parameters.
         </p>
@@ -83,16 +87,20 @@ export const Chapter10_Method: React.FC<Chapter10Props> = ({ data }) => {
         {PIPELINE_STAGES.map((st) => (
           <div
             key={st.num}
-            className="p-5 rounded-xl border border-slate-200 bg-white shadow-sm hover:shadow-md hover:border-pink-300 transition-all flex flex-col justify-between"
+            className="p-5 rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-pink-300 transition-all duration-300 flex flex-col justify-between group relative overflow-hidden"
           >
+            {/* Top accent bar */}
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#EA1B86] to-[#0A1B3F] opacity-0 group-hover:opacity-100 transition-opacity" />
             <div>
-              <div className="flex items-center justify-between text-xs font-mono mb-2">
-                <span className="text-[#EA1B86] font-black">{st.num}</span>
-                <span className="text-[#00B4D8] font-bold bg-cyan-50 px-2 py-0.5 rounded border border-cyan-200 text-[10px]">
+              <div className="flex items-center justify-between text-xs font-mono mb-2.5">
+                <span className="w-7 h-7 rounded-lg bg-pink-50 text-[#EA1B86] font-black flex items-center justify-center border border-pink-200 shadow-xs">
+                  {st.num}
+                </span>
+                <span className="text-[#00B4D8] font-bold bg-cyan-50/80 px-2 py-0.5 rounded-md border border-cyan-200 text-[10px]">
                   {st.stat}
                 </span>
               </div>
-              <h3 className="font-serif text-base font-bold text-[#0A1B3F] mb-1.5">
+              <h3 className="font-serif text-base font-bold text-[#0A1B3F] mb-1.5 group-hover:text-[#EA1B86] transition-colors">
                 {st.title}
               </h3>
               <p className="text-xs font-sans text-slate-600 leading-relaxed">
@@ -104,45 +112,45 @@ export const Chapter10_Method: React.FC<Chapter10Props> = ({ data }) => {
       </div>
 
       {/* Composite Weight Allocation Callout */}
-      <div className="p-6 rounded-2xl border border-slate-200 bg-white shadow-[0_4px_25px_rgba(10,27,63,0.06)]">
-        <h3 className="font-serif text-xl font-bold text-[#0A1B3F] mb-2">
+      <div className="p-6 sm:p-8 rounded-3xl border border-slate-200 bg-white shadow-md hover:shadow-xl transition-all duration-300">
+        <h3 className="font-serif text-2xl font-bold text-[#0A1B3F] mb-2">
           Composite Weight Formulation &amp; Neutralization
         </h3>
-        <p className="text-xs font-sans text-slate-600 mb-6 max-w-3xl leading-relaxed">
+        <p className="text-xs sm:text-sm font-sans text-slate-600 mb-6 max-w-3xl leading-relaxed">
           The four components are structured symmetrically across batters and bowlers. However,
           empirical Bayesian shrinkage neutralizes Components B (wickets) and C (differential)
           due to the absence of persistent between-player signal:
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 font-mono text-xs">
-          <div className="p-4 rounded-xl bg-cyan-50/60 border border-cyan-200">
-            <div className="text-[#00B4D8] font-bold text-lg">30% Weight</div>
-            <div className="text-[#0A1B3F] font-semibold mt-1">Comp A • Scoring / Suppression</div>
-            <p className="text-[11px] font-sans text-slate-600 mt-1">
-              Runs above context-expectation. Shows genuine, persistent skill (split-half r ≈ 0.25).
+          <div className="p-5 rounded-2xl bg-cyan-50/50 border border-cyan-200 border-l-4 border-l-[#00B4D8] hover:shadow-md transition-all">
+            <div className="text-[#00B4D8] font-black text-xl">30% Weight</div>
+            <div className="text-[#0A1B3F] font-bold mt-1 text-xs">Comp A • Scoring / Suppression</div>
+            <p className="text-[11px] font-sans text-slate-600 mt-2 leading-relaxed">
+              Runs above context-expectation. Shows genuine, persistent skill (split-half r &asymp; 0.25).
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 opacity-90">
-            <div className="text-slate-500 font-bold text-lg">20% Weight</div>
-            <div className="text-[#0A1B3F] font-semibold mt-1">Comp B • Dismissals / Wickets</div>
-            <p className="text-[11px] font-sans text-slate-600 mt-1">
+          <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 border-l-4 border-l-slate-400 opacity-90 hover:shadow-md transition-all">
+            <div className="text-slate-500 font-black text-xl">20% Weight</div>
+            <div className="text-[#0A1B3F] font-bold mt-1 text-xs">Comp B • Dismissals / Wickets</div>
+            <p className="text-[11px] font-sans text-slate-600 mt-2 leading-relaxed">
               Shrinkage factor k &gt; 5.8M. Neutralized by shrinkage because wicket-taking under pressure shows zero stable signal.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 opacity-90">
-            <div className="text-slate-500 font-bold text-lg">25% Weight</div>
-            <div className="text-[#0A1B3F] font-semibold mt-1">Comp C • Pressure Differential</div>
-            <p className="text-[11px] font-sans text-slate-600 mt-1">
+          <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 border-l-4 border-l-slate-400 opacity-90 hover:shadow-md transition-all">
+            <div className="text-slate-500 font-black text-xl">25% Weight</div>
+            <div className="text-[#0A1B3F] font-bold mt-1 text-xs">Comp C • Pressure Differential</div>
+            <p className="text-[11px] font-sans text-slate-600 mt-2 leading-relaxed">
               Pressure performance minus non-pressure baseline. Neutralized (shrinkage k=272M for batters).
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-amber-50/60 border border-amber-200">
-            <div className="text-amber-600 font-bold text-lg">25% Weight</div>
-            <div className="text-[#0A1B3F] font-semibold mt-1">Comp D • Match-to-Match Consistency</div>
-            <p className="text-[11px] font-sans text-slate-600 mt-1">
+          <div className="p-5 rounded-2xl bg-amber-50/50 border border-amber-200 border-l-4 border-l-amber-500 hover:shadow-md transition-all">
+            <div className="text-amber-600 font-black text-xl">25% Weight</div>
+            <div className="text-[#0A1B3F] font-bold mt-1 text-xs">Comp D • Match-to-Match Consistency</div>
+            <p className="text-[11px] font-sans text-slate-600 mt-2 leading-relaxed">
               Stability across individual match appearances, rewarding dependable performers.
             </p>
           </div>

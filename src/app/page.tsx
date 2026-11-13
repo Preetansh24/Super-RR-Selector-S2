@@ -135,12 +135,22 @@ export default function Home() {
 
   return (
     <div className="relative min-h-screen bg-[#F8FAFD] text-slate-800 selection:bg-[#EA1B86] selection:text-white">
-      {/* Subtle Luxury Ambient Background Blooms */}
+      {/* Ultra-Premium Ambient Background Lighting System */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div className="absolute -top-40 -left-40 w-[600px] h-[600px] rounded-full bg-blue-100/40 blur-[140px]" />
-        <div className="absolute top-1/4 -right-40 w-[550px] h-[550px] rounded-full bg-pink-100/35 blur-[150px]" />
-        <div className="absolute top-2/3 -left-40 w-[650px] h-[650px] rounded-full bg-blue-50/50 blur-[160px]" />
-        <div className="absolute bottom-10 right-10 w-[500px] h-[500px] rounded-full bg-pink-50/40 blur-[130px]" />
+        {/* Top-left royal blue orb */}
+        <div className="absolute -top-60 -left-60 w-[800px] h-[800px] rounded-full bg-gradient-radial from-blue-100/60 via-blue-50/30 to-transparent blur-[160px]" />
+        {/* Top-right magenta orb */}
+        <div className="absolute -top-20 -right-60 w-[700px] h-[700px] rounded-full bg-gradient-radial from-pink-100/50 via-pink-50/25 to-transparent blur-[150px]" />
+        {/* Mid-left subtle blue */}
+        <div className="absolute top-[35%] -left-60 w-[600px] h-[600px] rounded-full bg-gradient-radial from-blue-50/60 via-indigo-50/20 to-transparent blur-[160px]" />
+        {/* Mid-right pink accent */}
+        <div className="absolute top-[55%] -right-40 w-[550px] h-[550px] rounded-full bg-gradient-radial from-pink-50/55 via-rose-50/20 to-transparent blur-[140px]" />
+        {/* Bottom left finishing bloom */}
+        <div className="absolute bottom-0 -left-40 w-[700px] h-[700px] rounded-full bg-gradient-radial from-blue-50/50 via-cyan-50/20 to-transparent blur-[160px]" />
+        {/* Bottom right pink bloom */}
+        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-gradient-radial from-pink-50/50 via-rose-50/20 to-transparent blur-[130px]" />
+        {/* Subtle diagonal noise texture overlay */}
+        <div className="absolute inset-0 opacity-[0.015]" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E\")", backgroundSize: "200px" }} />
       </div>
 
       {/* Persistent Navigation */}

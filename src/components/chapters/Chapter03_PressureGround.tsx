@@ -80,17 +80,21 @@ export const Chapter03_PressureGround: React.FC<Chapter03Props> = ({ data }) => 
   return (
     <section
       id="chapter-3"
-      className="py-24 px-4 sm:px-8 max-w-7xl mx-auto border-t border-slate-200"
+      className="py-24 px-4 sm:px-8 max-w-7xl mx-auto"
       aria-label="Chapter 3: The Pressure Ground"
     >
+      {/* Premium gradient divider */}
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-pink-200 to-transparent mb-16" />
+
       <div className="mb-10">
-        <span className="text-xs font-mono font-bold tracking-widest text-[#EA1B86] uppercase">
+        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-pink-50 to-white border border-pink-200 text-xs font-mono font-bold tracking-widest text-[#EA1B86] uppercase shadow-sm">
+          <span className="w-2 h-2 rounded-full bg-[#EA1B86] shadow-[0_0_6px_rgba(234,27,134,0.6)]" />
           Chapter 03
         </span>
-        <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#0A1B3F] mt-1">
-          The Pressure Ground
+        <h2 className="font-serif text-4xl sm:text-6xl font-bold text-[#0A1B3F] mt-3 leading-tight">
+          The Pressure <em className="italic text-[#EA1B86]">Ground</em>
         </h2>
-        <p className="text-base sm:text-lg font-sans text-slate-600 mt-2 max-w-3xl leading-relaxed">
+        <p className="text-base sm:text-lg font-sans text-slate-600 mt-3 max-w-3xl leading-relaxed">
           Signature polar visual shaped like a cricket ground. Pressure lives where wickets fall
           early in the innings, or where late overs arrive with heavy work left to do.
         </p>
@@ -98,7 +102,7 @@ export const Chapter03_PressureGround: React.FC<Chapter03Props> = ({ data }) => 
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         {/* Polar Cricket Stadium SVG Visual */}
-        <div className="lg:col-span-8 flex flex-col items-center justify-center p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm relative">
+        <div className="lg:col-span-8 flex flex-col items-center justify-center p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-md hover:shadow-xl transition-all duration-300 relative">
           <div className="w-full flex items-center justify-between text-xs font-mono text-slate-500 font-semibold mb-3">
             <span>Angle = Over (1 to 20 clockwise)</span>
             <span>Radius = Wickets Lost (0 at pitch to 9 at boundary)</span>
@@ -235,7 +239,7 @@ export const Chapter03_PressureGround: React.FC<Chapter03Props> = ({ data }) => 
         </div>
 
         {/* Right Column (4 cols): Chase by RRR Companion Strip */}
-        <div className="lg:col-span-4 p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-6">
+        <div className="lg:col-span-4 p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-md hover:shadow-xl transition-all duration-300 space-y-6">
           <div>
             <span className="text-xs font-mono text-[#00B4D8] uppercase font-bold tracking-wide">
               Companion Telemetry

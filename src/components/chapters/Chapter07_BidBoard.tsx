@@ -138,10 +138,12 @@ export const Chapter07_BidBoard: React.FC<Chapter07Props> = ({
       aria-label="Chapter 7: The Bid Board"
     >
       <div className="mb-10">
-        <span className="text-xs font-mono font-bold tracking-widest text-[#EA1B86] uppercase">
+        {/* Chapter header pill */}
+        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-pink-50 to-white border border-pink-200 text-xs font-mono font-bold tracking-widest text-[#EA1B86] uppercase shadow-sm">
+          <span className="w-2 h-2 rounded-full bg-[#EA1B86] shadow-[0_0_6px_rgba(234,27,134,0.6)]" />
           Chapter 07
         </span>
-        <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#0A1B3F] mt-1">
+        <h2 className="font-serif text-4xl sm:text-6xl font-bold italic leading-tight gradient-rr-text mt-1">
           The Bid Board
         </h2>
         <p className="text-base sm:text-lg font-sans text-slate-600 mt-2 max-w-3xl leading-relaxed">
@@ -158,16 +160,17 @@ export const Chapter07_BidBoard: React.FC<Chapter07Props> = ({
               X = Evidence Depth (Balls) &nbsp;|&nbsp; Y = Net Score (Context-Expected)
             </div>
 
-            <div className="flex items-center gap-2">
+            {/* Premium tab switcher */}
+            <div className="flex items-center gap-1 p-1 rounded-2xl bg-slate-100 border border-slate-200">
               <button
                 onClick={() => {
                   setActiveTab("batters");
                   setHoveredPlayer(null);
                 }}
-                className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer ${
+                className={`px-4 py-2 rounded-xl font-mono text-xs font-bold transition-all duration-200 cursor-pointer ${
                   activeTab === "batters"
-                    ? "bg-[#EA1B86] text-white shadow-xs"
-                    : "bg-slate-100 text-slate-600 hover:text-slate-900"
+                    ? "bg-gradient-to-r from-[#EA1B86] to-pink-500 text-white shadow-md"
+                    : "text-slate-600 hover:text-slate-900 hover:bg-white/60"
                 }`}
               >
                 Batters ({batters.length})
@@ -177,10 +180,10 @@ export const Chapter07_BidBoard: React.FC<Chapter07Props> = ({
                   setActiveTab("bowlers");
                   setHoveredPlayer(null);
                 }}
-                className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer ${
+                className={`px-4 py-2 rounded-xl font-mono text-xs font-bold transition-all duration-200 cursor-pointer ${
                   activeTab === "bowlers"
-                    ? "bg-[#0A1B3F] text-white shadow-xs"
-                    : "bg-slate-100 text-slate-600 hover:text-slate-900"
+                    ? "bg-gradient-to-r from-[#0A1B3F] to-slate-700 text-white shadow-md"
+                    : "text-slate-600 hover:text-slate-900 hover:bg-white/60"
                 }`}
               >
                 Bowlers ({bowlers.length})
@@ -188,16 +191,20 @@ export const Chapter07_BidBoard: React.FC<Chapter07Props> = ({
             </div>
           </div>
 
-          {/* Real-time Hover Inspector Banner */}
-          <div className="min-h-[34px] flex items-center justify-between px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 mb-3 text-xs font-mono">
+          {/* Real-time Hover Inspector Banner — premium gradient style */}
+          <div className={`min-h-[42px] flex items-center justify-between px-4 py-2.5 rounded-xl mb-3 text-xs font-mono transition-all duration-300 ${
+            hoveredPlayer
+              ? "bg-gradient-to-r from-[#0A1B3F]/5 to-pink-50/60 border border-pink-200 shadow-xs"
+              : "bg-slate-50 border border-slate-200"
+          }`}>
             {hoveredPlayer ? (
               <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                <span className="font-bold text-[#0A1B3F]">{hoveredPlayer.name}</span>
-                <span className="text-slate-400">•</span>
-                <span className="font-bold text-[#EA1B86]">Score: {formatScore(hoveredPlayer.score)}</span>
-                <span className="text-slate-400">•</span>
-                <span className="text-slate-600">{hoveredPlayer.hp_balls} balls</span>
-                <span className="text-slate-400">•</span>
+                <span className="font-black text-[#0A1B3F] text-sm">{hoveredPlayer.name}</span>
+                <span className="text-slate-300">•</span>
+                <span className="font-bold text-[#EA1B86] text-sm">Score: {formatScore(hoveredPlayer.score)}</span>
+                <span className="text-slate-300">•</span>
+                <span className="text-slate-600 font-semibold">{hoveredPlayer.hp_balls} balls</span>
+                <span className="text-slate-300">•</span>
                 <span className="text-slate-500 text-[11px]">CI: [{formatScore(hoveredPlayer.score_lo)} to {formatScore(hoveredPlayer.score_hi)}]</span>
               </div>
             ) : (
@@ -205,7 +212,7 @@ export const Chapter07_BidBoard: React.FC<Chapter07Props> = ({
                 Hover or click any player point to inspect quadrant placement &amp; open dossier
               </span>
             )}
-            <span className="text-[10px] text-[#00B4D8] font-semibold">
+            <span className="text-[10px] text-[#EA1B86] font-bold tracking-wide ml-3">
               Click dot for full dossier →
             </span>
           </div>
@@ -213,14 +220,37 @@ export const Chapter07_BidBoard: React.FC<Chapter07Props> = ({
           {/* SVG 2D Scatter Matrix */}
           <div className="relative w-full h-[420px] bg-slate-50 rounded-2xl border border-slate-200 p-2 overflow-hidden select-none">
             <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-full overflow-visible">
+              <defs>
+                {/* Q1 top-right "Star" gradient — subtle pink */}
+                <linearGradient id="q1-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#EA1B86" stopOpacity="0.04" />
+                  <stop offset="100%" stopColor="#EA1B86" stopOpacity="0.09" />
+                </linearGradient>
+                {/* Q3 bottom-left "Pass" gradient — slate */}
+                <linearGradient id="q3-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#64748B" stopOpacity="0.04" />
+                  <stop offset="100%" stopColor="#64748B" stopOpacity="0.02" />
+                </linearGradient>
+                {/* Radial gradient for batter dots */}
+                <radialGradient id="dot-batter" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stopColor="#ff6eb5" />
+                  <stop offset="100%" stopColor="#EA1B86" />
+                </radialGradient>
+                {/* Radial gradient for bowler dots */}
+                <radialGradient id="dot-bowler" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stopColor="#2563eb" />
+                  <stop offset="100%" stopColor="#0A1B3F" />
+                </radialGradient>
+              </defs>
+
               {/* Quadrant Regions */}
-              {/* Q1: High Evidence, High Score (Top Right) */}
+              {/* Q1: High Evidence, High Score (Top Right) — pink gradient */}
               <rect
                 x={getX(55)}
                 y={getY(0.26)}
                 width={width - pad.right - getX(55)}
                 height={getY(0.06) - getY(0.26)}
-                fill="rgba(234, 27, 134, 0.05)"
+                fill="url(#q1-grad)"
               />
               <g className="pointer-events-none">
                 <rect
@@ -273,13 +303,13 @@ export const Chapter07_BidBoard: React.FC<Chapter07Props> = ({
                 </text>
               </g>
 
-              {/* Q3: Low Evidence, Low Score (Bottom Left) */}
+              {/* Q3: Low Evidence, Low Score (Bottom Left) — slate gradient */}
               <rect
                 x={pad.left}
                 y={getY(0.06)}
                 width={getX(55) - pad.left}
                 height={height - pad.bottom - getY(0.06)}
-                fill="rgba(100, 116, 139, 0.02)"
+                fill="url(#q3-grad)"
               />
 
               {/* Q4: High Evidence, Low Score (Bottom Right) */}
@@ -427,23 +457,33 @@ export const Chapter07_BidBoard: React.FC<Chapter07Props> = ({
                       fill={isBatter ? "rgba(234, 27, 134, 0.12)" : "rgba(0, 180, 216, 0.12)"}
                     />
 
-                    {/* Point Halo on Hover */}
+                    {/* Pulse ring on hover */}
                     {isHovered && (
-                      <circle
-                        cx={n.cx}
-                        cy={n.cy}
-                        r={14}
-                        fill={isBatter ? "rgba(234, 27, 134, 0.25)" : "rgba(0, 180, 216, 0.25)"}
-                        className="animate-pulse"
-                      />
+                      <>
+                        <circle
+                          cx={n.cx}
+                          cy={n.cy}
+                          r={18}
+                          fill="none"
+                          stroke={isBatter ? "rgba(234, 27, 134, 0.2)" : "rgba(10, 27, 63, 0.2)"}
+                          strokeWidth="2"
+                          className="animate-ping"
+                        />
+                        <circle
+                          cx={n.cx}
+                          cy={n.cy}
+                          r={14}
+                          fill={isBatter ? "rgba(234, 27, 134, 0.25)" : "rgba(0, 180, 216, 0.25)"}
+                        />
+                      </>
                     )}
 
-                    {/* Main Dot */}
+                    {/* Main Dot — radial gradient fill */}
                     <circle
                       cx={n.cx}
                       cy={n.cy}
-                      r={isHovered ? 8 : 6}
-                      fill={isBatter ? "#EA1B86" : "#0A1B3F"}
+                      r={isHovered ? 9 : 6}
+                      fill={isBatter ? "url(#dot-batter)" : "url(#dot-bowler)"}
                       stroke="#FFFFFF"
                       strokeWidth={2}
                       className="shadow-sm transition-all duration-200"

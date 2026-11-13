@@ -11,6 +11,22 @@ interface Chapter01Props {
 export const Chapter01_WhatIsPressure: React.FC<Chapter01Props> = ({ data }) => {
   const chase = data.example_chase?.balls || [];
   const [ballIdx, setBallIdx] = useState<number>(chase.length > 50 ? 50 : 0);
+  const [isPlaying, setIsPlaying] = useState<boolean>(false);
+
+  // Auto-play interval for interactive chase animation
+  React.useEffect(() => {
+    if (!isPlaying) return;
+    const timer = setInterval(() => {
+      setBallIdx((prev) => {
+        if (prev >= chase.length - 1) {
+          setIsPlaying(false);
+          return 0;
+        }
+        return prev + 1;
+      });
+    }, 320);
+    return () => clearInterval(timer);
+  }, [isPlaying, chase.length]);
   const currentBall = chase[ballIdx] || chase[0] || {
     ball_idx: 1,
     over: 1,
@@ -58,17 +74,22 @@ export const Chapter01_WhatIsPressure: React.FC<Chapter01Props> = ({ data }) => 
   return (
     <section
       id="chapter-1"
-      className="py-24 px-4 sm:px-8 max-w-7xl mx-auto border-t border-slate-200"
+      className="py-24 px-4 sm:px-8 max-w-7xl mx-auto"
       aria-label="Chapter 1: What is Pressure?"
     >
+      {/* Premium gradient divider */}
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-pink-200 to-transparent mb-16" />
+
       <div className="mb-10">
-        <span className="text-xs font-mono font-bold tracking-widest text-[#EA1B86] uppercase">
+        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-pink-50 to-white border border-pink-200 text-xs font-mono font-bold tracking-widest text-[#EA1B86] uppercase shadow-sm">
+          <span className="w-2 h-2 rounded-full bg-[#EA1B86] shadow-[0_0_6px_rgba(234,27,134,0.6)]" />
           Chapter 01
         </span>
-        <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#0A1B3F] mt-1">
-          What is Pressure?
+        <h2 className="font-serif text-4xl sm:text-6xl font-bold text-[#0A1B3F] mt-3 leading-tight">
+          What is{" "}
+          <em className="italic text-[#EA1B86]">Pressure?</em>
         </h2>
-        <p className="text-base sm:text-lg font-sans text-slate-600 mt-2 max-w-3xl leading-relaxed">
+        <p className="text-base sm:text-lg font-sans text-slate-600 mt-3 max-w-3xl leading-relaxed">
           Pressure is defined exclusively using pre-ball game state. No results, no retrospective
           biases, no ball outcomes leak into the definition. The results appear only in validation.
         </p>
@@ -76,7 +97,7 @@ export const Chapter01_WhatIsPressure: React.FC<Chapter01Props> = ({ data }) => 
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column (7 cols): Scrubbable Replay of Real Chase */}
-        <div className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-6">
+        <div className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-md hover:shadow-xl transition-all duration-300 space-y-6">
           <div className="flex items-center justify-between border-b border-slate-100 pb-4">
             <div>
               <span className="text-xs font-mono text-[#EA1B86] uppercase font-bold tracking-wide">
@@ -241,6 +262,18 @@ export const Chapter01_WhatIsPressure: React.FC<Chapter01Props> = ({ data }) => 
                   strokeWidth="2"
                 />
 
+                {/* Playhead Outer Pulse Halo */}
+                <circle
+                  cx={activePoint.x}
+                  cy={activePoint.y}
+                  r="14"
+                  fill="none"
+                  stroke="#EA1B86"
+                  strokeWidth="1.5"
+                  opacity="0.4"
+                  className="animate-ping"
+                />
+
                 {/* Playhead Dot */}
                 <circle
                   cx={activePoint.x}
@@ -254,14 +287,30 @@ export const Chapter01_WhatIsPressure: React.FC<Chapter01Props> = ({ data }) => 
               </svg>
             </div>
 
-            {/* Scrubber Range Input */}
-            <div className="pt-2">
+            {/* Controls: Play/Pause button + Scrubber Range Input */}
+            <div className="pt-2 flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setIsPlaying(!isPlaying)}
+                className={`px-4 py-2 rounded-xl font-mono text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-sm ${
+                  isPlaying
+                    ? "bg-[#0A1B3F] text-white shadow-md shadow-blue-900/30"
+                    : "bg-gradient-to-r from-[#EA1B86] to-[#D01473] text-white shadow-md shadow-pink-500/20 hover:brightness-105"
+                }`}
+                title={isPlaying ? "Pause playback" : "Auto-replay the 120-ball chase"}
+              >
+                <span>{isPlaying ? "⏸ Pause" : "▶ Play Chase"}</span>
+              </button>
+
               <input
                 type="range"
                 min="0"
                 max={chase.length - 1}
                 value={ballIdx}
-                onChange={(e) => setBallIdx(Number(e.target.value))}
+                onChange={(e) => {
+                  setBallIdx(Number(e.target.value));
+                  if (isPlaying) setIsPlaying(false);
+                }}
                 className="w-full accent-[#EA1B86] cursor-pointer"
                 aria-label="Chase ball scrubber"
               />
@@ -270,7 +319,7 @@ export const Chapter01_WhatIsPressure: React.FC<Chapter01Props> = ({ data }) => 
         </div>
 
         {/* Right Column (5 cols): Typographic Explainer of 5 Components */}
-        <div className="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-6">
+        <div className="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-md hover:shadow-xl transition-all duration-300 space-y-6">
           <div>
             <span className="text-xs font-mono text-[#00B4D8] uppercase font-bold tracking-wide">
               Analytical Formulation

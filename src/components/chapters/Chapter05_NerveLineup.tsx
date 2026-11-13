@@ -89,6 +89,14 @@ export const Chapter05_NerveLineup: React.FC<Chapter05Props> = ({
     return Number(Math.max(0, Math.min(100, ((score - minScore) / (maxScore - minScore)) * 100)).toFixed(2));
   };
 
+  // Rank numeral gradient class
+  const getRankStyle = (rank: number, isBatter: boolean) => {
+    if (rank === 1) return { className: "font-serif font-black text-5xl sm:text-6xl bg-gradient-to-b from-amber-400 to-amber-600 bg-clip-text text-transparent w-12 text-center" };
+    if (rank === 2) return { className: "font-serif font-black text-5xl sm:text-6xl bg-gradient-to-b from-slate-400 to-slate-600 bg-clip-text text-transparent w-12 text-center" };
+    if (rank === 3) return { className: "font-serif font-black text-5xl sm:text-6xl bg-gradient-to-b from-amber-600 to-amber-800 bg-clip-text text-transparent w-12 text-center" };
+    return { className: "font-serif text-3xl sm:text-4xl font-black text-slate-300 w-10 text-center" };
+  };
+
   return (
     <section
       id="chapter-5"
@@ -97,10 +105,11 @@ export const Chapter05_NerveLineup: React.FC<Chapter05Props> = ({
     >
       {/* Chapter Title & Editorial Header */}
       <div className="mb-8">
-        <span className="text-xs font-mono font-bold tracking-widest text-[#EA1B86] uppercase">
+        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-pink-50 to-white border border-pink-200 text-xs font-mono font-bold tracking-widest text-[#EA1B86] uppercase shadow-sm">
+          <span className="w-2 h-2 rounded-full bg-[#EA1B86] shadow-[0_0_6px_rgba(234,27,134,0.6)]" />
           Chapter 05
         </span>
-        <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#0A1B3F] mt-1">
+        <h2 className="font-serif text-4xl sm:text-6xl font-bold italic leading-tight gradient-rr-text mt-1">
           The Nerve Lineup
         </h2>
         <p className="text-base sm:text-lg font-sans text-slate-600 mt-2 max-w-3xl leading-relaxed">
@@ -109,8 +118,8 @@ export const Chapter05_NerveLineup: React.FC<Chapter05Props> = ({
           confidence intervals, while blur encodes evidence tier.
         </p>
 
-        {/* Mandatory Honesty Copy Banner */}
-        <div className="mt-5 p-5 rounded-2xl border border-amber-200 bg-amber-50/70 text-xs font-sans text-amber-900 leading-relaxed space-y-1.5 shadow-xs">
+        {/* Mandatory Honesty Copy Banner — amber left-border style */}
+        <div className="mt-5 border-l-4 border-amber-400 bg-amber-50/50 pl-5 py-4 rounded-r-2xl text-xs font-sans text-amber-900 leading-relaxed space-y-1.5">
           <p className="font-bold text-amber-950 flex items-center gap-2">
             <span className="text-base">⚠️</span>
             <span>Mandatory Scouting Honesty &amp; Limitations:</span>
@@ -142,9 +151,9 @@ export const Chapter05_NerveLineup: React.FC<Chapter05Props> = ({
         <div className="flex items-center gap-2 p-1 rounded-2xl bg-slate-100 border border-slate-200 font-mono text-sm shadow-xs">
           <button
             onClick={() => setRole("batter")}
-            className={`px-5 py-2.5 rounded-xl font-bold transition-all cursor-pointer flex items-center gap-2 ${
+            className={`px-7 py-3 rounded-xl font-bold transition-all duration-200 cursor-pointer flex items-center gap-2 ${
               role === "batter"
-                ? "bg-[#EA1B86] text-white shadow-sm"
+                ? "bg-gradient-to-r from-[#EA1B86] to-pink-500 text-white shadow-md"
                 : "text-slate-600 hover:text-slate-900"
             }`}
           >
@@ -155,9 +164,9 @@ export const Chapter05_NerveLineup: React.FC<Chapter05Props> = ({
           </button>
           <button
             onClick={() => setRole("bowler")}
-            className={`px-5 py-2.5 rounded-xl font-bold transition-all cursor-pointer flex items-center gap-2 ${
+            className={`px-7 py-3 rounded-xl font-bold transition-all duration-200 cursor-pointer flex items-center gap-2 ${
               role === "bowler"
-                ? "bg-[#0A1B3F] text-white shadow-sm"
+                ? "bg-gradient-to-r from-[#0A1B3F] to-slate-700 text-white shadow-md"
                 : "text-slate-600 hover:text-slate-900"
             }`}
           >
@@ -171,53 +180,66 @@ export const Chapter05_NerveLineup: React.FC<Chapter05Props> = ({
         {/* Filter Controls Bar */}
         <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
           {/* Tier Filter */}
-          <select
-            value={filterTier}
-            onChange={(e) => setFilterTier(e.target.value)}
-            className="px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold focus:outline-none focus:border-[#EA1B86] shadow-xs cursor-pointer"
-            aria-label="Filter by Evidence Tier"
-          >
-            <option value="ALL">All Tiers (A, B, C)</option>
-            <option value="A">Tier A (High Sample)</option>
-            <option value="B">Tier B (Medium Sample)</option>
-            <option value="C">Tier C (Low Sample)</option>
-          </select>
+          <div className="relative">
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">▤</span>
+            <select
+              value={filterTier}
+              onChange={(e) => setFilterTier(e.target.value)}
+              className="pl-7 pr-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold focus:outline-none focus:border-[#EA1B86] shadow-xs cursor-pointer hover:border-slate-300 transition-colors"
+              aria-label="Filter by Evidence Tier"
+            >
+              <option value="ALL">All Tiers (A, B, C)</option>
+              <option value="A">Tier A (High Sample)</option>
+              <option value="B">Tier B (Medium Sample)</option>
+              <option value="C">Tier C (Low Sample)</option>
+            </select>
+          </div>
 
           {/* Status Filter */}
-          <select
-            value={filterStatus}
-            onChange={(e) => setFilterStatus(e.target.value)}
-            className="px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold focus:outline-none focus:border-[#EA1B86] shadow-xs cursor-pointer"
-            aria-label="Filter by Squad Status"
-          >
-            <option value="ALL">All Statuses</option>
-            <option value="Debutant">Debutant / Uncapped</option>
-            <option value="Bench or under-used">Bench / Under-used</option>
-            <option value="Released or unsigned">Released / Unsigned</option>
-            <option value="Active squad">Active Squad</option>
-          </select>
+          <div className="relative">
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">◉</span>
+            <select
+              value={filterStatus}
+              onChange={(e) => setFilterStatus(e.target.value)}
+              className="pl-7 pr-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold focus:outline-none focus:border-[#EA1B86] shadow-xs cursor-pointer hover:border-slate-300 transition-colors"
+              aria-label="Filter by Squad Status"
+            >
+              <option value="ALL">All Statuses</option>
+              <option value="Debutant">Debutant / Uncapped</option>
+              <option value="Bench or under-used">Bench / Under-used</option>
+              <option value="Released or unsigned">Released / Unsigned</option>
+              <option value="Active squad">Active Squad</option>
+            </select>
+          </div>
 
           {/* Sort By */}
-          <select
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as any)}
-            className="px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold focus:outline-none focus:border-[#EA1B86] shadow-xs cursor-pointer"
-            aria-label="Sort players"
-          >
-            <option value="score">Sort: Net Score</option>
-            <option value="evidence">Sort: Sample Size</option>
-            <option value="p_top10">Sort: P(Top 10)</option>
-          </select>
+          <div className="relative">
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">↕</span>
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as any)}
+              className="pl-7 pr-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold focus:outline-none focus:border-[#EA1B86] shadow-xs cursor-pointer hover:border-slate-300 transition-colors"
+              aria-label="Sort players"
+            >
+              <option value="score">Sort: Net Score</option>
+              <option value="evidence">Sort: Sample Size</option>
+              <option value="p_top10">Sort: P(Top 10)</option>
+            </select>
+          </div>
         </div>
       </div>
 
-      {/* Axis Scale Legend */}
-      <div className="flex justify-between items-center px-4 py-2 bg-slate-100 rounded-xl text-xs font-mono font-semibold text-slate-500 mb-4 border border-slate-200">
-        <span>Score Axis Range: {formatScore(minScore)}</span>
-        <span className="text-[#0A1B3F]">
-          ● Point Estimate &nbsp;|&nbsp; ━ Glowing Halo = 95% Confidence Interval
+      {/* Axis Scale Legend — premium pill bar */}
+      <div className="flex justify-between items-center px-5 py-2.5 bg-gradient-to-r from-slate-50 via-white to-slate-50 rounded-2xl text-xs font-mono font-semibold text-slate-500 mb-4 border border-slate-200 shadow-xs">
+        <span className="text-slate-400">{formatScore(minScore)}</span>
+        <span className="text-[#0A1B3F] flex items-center gap-2">
+          <span className="inline-block w-3 h-3 rounded-full bg-[#EA1B86] opacity-80" />
+          Point Estimate
+          <span className="text-slate-300">|</span>
+          <span className="inline-block w-6 h-2 rounded-full bg-gradient-to-r from-pink-200 to-pink-300 opacity-80" />
+          95% Confidence Interval
         </span>
-        <span>{formatScore(maxScore)}</span>
+        <span className="text-slate-400">{formatScore(maxScore)}</span>
       </div>
 
       {/* Player Ribbons List */}
@@ -234,25 +256,42 @@ export const Chapter05_NerveLineup: React.FC<Chapter05Props> = ({
           const fogClass =
             player.tier === "A" ? "fog-tier-a" : player.tier === "B" ? "fog-tier-b" : "fog-tier-c";
 
+          const rankStyle = getRankStyle(player.rank, role === "batter");
+          const borderColor = role === "batter" ? "border-l-pink-300 hover:border-l-[#EA1B86]" : "border-l-slate-400 hover:border-l-[#0A1B3F]";
+
+          // Gradient for CI halo
+          const haloGradient =
+            role === "batter"
+              ? "linear-gradient(90deg, rgba(234,27,134,0.15) 0%, rgba(234,27,134,0.35) 50%, rgba(234,27,134,0.15) 100%)"
+              : "linear-gradient(90deg, rgba(10,27,63,0.1) 0%, rgba(10,27,63,0.28) 50%, rgba(10,27,63,0.1) 100%)";
+
+          const haloBoxShadow =
+            role === "batter"
+              ? "0 0 10px rgba(234, 27, 134, 0.4)"
+              : "0 0 10px rgba(10, 27, 63, 0.3)";
+
+          // P(Top 10) gauge — larger circle r=18 circumference≈113
+          const circumference = 2 * Math.PI * 18;
+
           return (
             <div
               key={player.name}
               onClick={() => onSelectPlayer(player, role)}
-              className={`p-4 sm:p-5 rounded-2xl bg-white border transition-all cursor-pointer shadow-xs hover:shadow-md ${fogClass} ${
+              className={`group p-4 sm:p-5 rounded-2xl bg-white border border-l-4 ${borderColor} transition-all duration-300 cursor-pointer shadow-xs hover:shadow-lg group-hover:-translate-y-0.5 ${fogClass} ${
                 isAudited ? "border-pink-200 hover:border-[#EA1B86]" : "border-slate-200 hover:border-slate-300"
               }`}
             >
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                 {/* Left: Outline Numeral, Name, Tier, Status */}
                 <div className="flex items-center gap-3">
-                  {/* Outline Rank Numeral */}
-                  <span className="font-serif text-3xl sm:text-4xl font-black text-slate-300 w-10 text-center">
+                  {/* Rank Numeral */}
+                  <span className={rankStyle.className}>
                     #{player.rank}
                   </span>
 
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-serif text-lg sm:text-xl font-bold text-[#0A1B3F]">
+                      <span className="font-serif text-xl sm:text-2xl font-bold text-[#0A1B3F]">
                         {player.name}
                       </span>
 
@@ -303,7 +342,7 @@ export const Chapter05_NerveLineup: React.FC<Chapter05Props> = ({
                   <div className="text-right font-mono">
                     <span className="text-[10px] text-slate-400 block font-sans">Net Score</span>
                     <span
-                      className={`text-xl font-black ${
+                      className={`text-2xl tabular-nums font-black ${
                         player.score > 0
                           ? role === "batter"
                             ? "text-[#EA1B86]"
@@ -315,28 +354,34 @@ export const Chapter05_NerveLineup: React.FC<Chapter05Props> = ({
                     </span>
                   </div>
 
-                  {/* P(Top 10) Circle Gauge */}
+                  {/* P(Top 10) Circle Gauge — larger w-12 h-12, r=18 */}
                   <div className="text-center font-mono">
                     <span className="text-[10px] text-slate-400 block font-sans">P(Top 10)</span>
-                    <div className="relative w-9 h-9 flex items-center justify-center">
-                      <svg className="w-full h-full -rotate-90">
+                    <div className="relative w-12 h-12 flex items-center justify-center">
+                      <svg className="w-full h-full -rotate-90" viewBox="0 0 48 48">
+                        <defs>
+                          <linearGradient id={`gauge-grad-${player.name.replace(/\s+/g, "-")}`} x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stopColor={role === "batter" ? "#EA1B86" : "#0A1B3F"} stopOpacity="0.6" />
+                            <stop offset="100%" stopColor={role === "batter" ? "#ff6eb5" : "#2563eb"} stopOpacity="1" />
+                          </linearGradient>
+                        </defs>
                         <circle
-                          cx="18"
-                          cy="18"
-                          r="14"
+                          cx="24"
+                          cy="24"
+                          r="18"
                           fill="none"
                           stroke="#E2E8F0"
-                          strokeWidth="3"
+                          strokeWidth="4"
                         />
                         <circle
-                          cx="18"
-                          cy="18"
-                          r="14"
+                          cx="24"
+                          cy="24"
+                          r="18"
                           fill="none"
-                          stroke={role === "batter" ? "#EA1B86" : "#0A1B3F"}
-                          strokeWidth="3"
-                          strokeDasharray="88"
-                          strokeDashoffset={Number((88 - 88 * player.p_top10).toFixed(2))}
+                          stroke={`url(#gauge-grad-${player.name.replace(/\s+/g, "-")})`}
+                          strokeWidth="4"
+                          strokeDasharray={Number(circumference.toFixed(2))}
+                          strokeDashoffset={Number((circumference - circumference * player.p_top10).toFixed(2))}
                           strokeLinecap="round"
                         />
                       </svg>
@@ -349,22 +394,16 @@ export const Chapter05_NerveLineup: React.FC<Chapter05Props> = ({
               </div>
 
               {/* Horizontal Pressure Ribbon Bar on Shared Axis */}
-              <div className="relative w-full h-4 bg-slate-100 rounded-full mt-3 overflow-visible pl-12 sm:pl-16">
+              <div className="relative w-full h-5 bg-slate-100 rounded-full mt-3 overflow-visible pl-12 sm:pl-16">
                 <div className="relative w-full h-full">
-                  {/* Glowing 95% Confidence Interval Halo */}
+                  {/* Glowing 95% Confidence Interval Halo — gradient fill */}
                   <div
                     className="absolute top-0 bottom-0 rounded-full transition-all duration-300"
                     style={{
                       left: `${loPct}%`,
                       width: `${haloWidth}%`,
-                      backgroundColor:
-                        role === "batter"
-                          ? "rgba(234, 27, 134, 0.25)"
-                          : "rgba(10, 27, 63, 0.2)",
-                      boxShadow:
-                        role === "batter"
-                          ? "0 0 10px rgba(234, 27, 134, 0.4)"
-                          : "0 0 10px rgba(10, 27, 63, 0.3)",
+                      background: haloGradient,
+                      boxShadow: haloBoxShadow,
                     }}
                     title={`95% Interval: [${formatScore(player.score_lo)} to ${formatScore(
                       player.score_hi
@@ -380,6 +419,13 @@ export const Chapter05_NerveLineup: React.FC<Chapter05Props> = ({
                     title={`Score: ${formatScore(player.score)}`}
                   />
                 </div>
+              </div>
+
+              {/* Stat summary row: Score CI range */}
+              <div className="mt-1.5 pl-12 sm:pl-16 text-[10px] font-mono text-slate-400 flex items-center gap-1">
+                <span>CI</span>
+                <span className="text-slate-300">→</span>
+                <span>[{formatScore(player.score_lo)}, {formatScore(player.score_hi)}]</span>
               </div>
             </div>
           );
